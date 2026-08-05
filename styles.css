@@ -1,0 +1,139 @@
+body {
+            background-color: #0E0E10;
+            color: #F8FAFC;
+            overflow-x: hidden;
+            cursor: none; /* Hide default cursor */
+        }
+
+        /* Disable custom cursor on mobile */
+        @media (pointer: coarse) {
+            body { cursor: auto; }
+            .custom-cursor, .cursor-follower { display: none !important; }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0E0E10; }
+        ::-webkit-scrollbar-thumb { background: #23252B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4DA3FF; }
+
+        /* Cinematic Noise Overlay */
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            mix-blend-mode: overlay;
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed; inset: 0; z-index: 10000;
+            background-color: #0E0E10;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .loader-line-bg { width: 200px; height: 2px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; margin-top: 20px; }
+        .loader-line { width: 0%; height: 100%; background: #4DA3FF; }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 8px; height: 8px; background-color: #4DA3FF; border-radius: 50%;
+            position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        .cursor-follower {
+            width: 40px; height: 40px; border: 1px solid rgba(77, 163, 255, 0.4); border-radius: 50%;
+            position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998;
+            transform: translate(-50%, -50%);
+        }
+        
+        body.hovering .custom-cursor { width: 0; height: 0; }
+        body.hovering .cursor-follower {
+            width: 60px; height: 60px;
+            background-color: rgba(77, 163, 255, 0.1);
+            border-color: rgba(77, 163, 255, 0.8);
+            backdrop-filter: blur(2px);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+        }
+
+        /* Navigation */
+        .glass-nav {
+            background: rgba(14, 14, 16, 0.01);
+            backdrop-filter: blur(0px);
+            border-bottom: 1px solid rgba(255,255,255,0);
+            transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s;
+        }
+        .glass-nav.scrolled {
+            background: rgba(14, 14, 16, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* 3D Tilt Card & Glare */
+        .card-tilt-container { perspective: 1200px; transform-style: preserve-3d; }
+        .card-tilt {
+            will-change: transform;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+        .card-glare {
+            position: absolute; inset: 0; pointer-events: none; z-index: 30;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.2) 0%, transparent 60%);
+            opacity: 0; mix-blend-mode: overlay; transition: opacity 0.3s ease;
+        }
+        .card-tilt:hover .card-glare { opacity: 1; }
+        
+        /* Inner elements pop out on tilt */
+        .tilt-pop { transform: translateZ(40px); }
+        .tilt-pop-image { transform: translateZ(20px) scale(1.05); }
+        .tilt-pop-extreme { transform: translateZ(60px); }
+
+        /* Text Utilities */
+        .text-gradient {
+            background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(90deg, #F8FAFC 0%, #4DA3FF 100%);
+        }
+        .text-gradient-purple {
+            background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(135deg, #F8FAFC 0%, #8B5CF6 100%);
+        }
+        
+        /* Splitting text hides overflow for slide-up reveal */
+        .split-line { overflow: hidden; padding-bottom: 5px; }
+
+        .globe-container { cursor: grab; }
+        .globe-container:active { cursor: grabbing; }
+
+        .status-dot {
+            height: 8px; width: 8px; border-radius: 50%; display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .status-completed { background-color: #4DA3FF; box-shadow: 0 0 10px #4DA3FF; }
+        .status-next { background-color: #FFD166; box-shadow: 0 0 10px #FFD166; }
+        .status-locked { background-color: #23252B; }
+
+        /* Magnetic button wrapper */
+        .magnetic-wrap { display: inline-block; padding: 10px; }
+
+        /* Interactive Map List */
+        .map-list-item.highlighted {
+            border-color: rgba(77, 163, 255, 0.8);
+            background-color: rgba(77, 163, 255, 0.1);
+            transform: translateX(15px);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @media (max-width: 767px) {
+            .magnetic-wrap { padding: 4px; width: 100%; }
+            .magnetic-wrap > a, .magnetic-wrap > button { width: 100%; }
+            .map-list-item.highlighted { transform: translateX(0) scale(1.02); }
+            #ticker { position: static; }
+            .tilt-pop, .tilt-pop-image, .tilt-pop-extreme { transform: none !important; }
+        }
+
+        .map-list-item { transition: background-color 0.4s, border-color 0.4s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
